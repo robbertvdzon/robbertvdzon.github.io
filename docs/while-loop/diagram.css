@@ -1,0 +1,110 @@
+.diagram {
+  --ink: #132d31;
+  --a: #00675e;
+  --b: #ad3d21;
+  --paper: #fffdf8;
+  margin: 2rem 0;
+  padding: 18px 0;
+  background: var(--paper);
+  border-block: 1px solid var(--line);
+  font-size: 15px;
+}
+.diagram figcaption {
+  text-align: center;
+  font-weight: 650;
+  padding-inline: 8px;
+}
+.diagram .controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.diagram button {
+  border: 1px solid var(--a);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--a);
+  min-height: 44px;
+  font: 600 14px system-ui;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.diagram button.play {
+  background: var(--a);
+  color: var(--paper);
+}
+.diagram button.stop {
+  border-color: var(--b);
+  color: var(--b);
+}
+.diagram button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.diagram button:hover:enabled {
+  box-shadow: 0 0 0 2px var(--line);
+}
+.diagram .trail {
+  padding-inline: 6px;
+  text-align: center;
+}
+.diagram svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.diagram text {
+  fill: var(--ink);
+  font: 500 14px system-ui;
+  text-anchor: middle;
+}
+.diagram text.mini {
+  font-size: 12px;
+  fill: var(--a);
+  font-weight: 600;
+}
+.diagram text.return {
+  fill: var(--b);
+  font-size: 12px;
+  font-weight: 600;
+}
+.diagram .trail {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 18px;
+  font-size: 13px;
+}
+.diagram .here {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--b);
+  text-underline-offset: 5px;
+}
+.diagram .future {
+  color: #556764;
+}
+.diagram .spark {
+  animation: glow 2.8s infinite ease-in-out;
+}
+@keyframes glow {
+  0%,
+  55%,
+  100% {
+    opacity: 0.15;
+  }
+  22% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .diagram .spark {
+    animation: none;
+  }
+}
+.diagram text.short {
+  font-size: 12px;
+}

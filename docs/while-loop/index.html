@@ -6,6 +6,9 @@
   <title>Kan een AI-model nadenken? En heeft het een bewustzijn? · Robbert van der Zon</title>
   <meta name="description" content="Een taalmodel kan een probleem oplossen. Maar wat gebeurt er nadat het antwoord er is? Een gedachte-experiment met een trein, een fiets en een while-loop.">
   <link rel="stylesheet" href="../stijl.css">
+  <link rel="canonical" href="https://robbertvdzon.github.io/while-loop/">
+  <link rel="stylesheet" href="diagram.css">
+  <script defer src="diagram.js"></script>
 </head>
 <body>
 <header><a href="../"><span>R<b>⁄</b>Z</span> Robbert van der Zon</a><a href="../">← Alle blogs</a></header>
@@ -23,6 +26,17 @@
 
   <h2>Wanneer was ik klaar met nadenken?</h2>
   <p>Met het uitrekenen van je vertrektijd was ik vrij snel klaar. Daarna ging ik in mijn hoofd gewoon verder. Via de regen, de auto en het parkeren kwam ik uiteindelijk weer bij jouw vraag terecht. Ik had me helemaal niet voorgenomen om daar nog eens goed over na te denken.</p>
+  <figure id="gedachtenlus" class="diagram">
+    <figcaption>Van gedachte naar gedachte</figcaption>
+    <svg role="img" aria-label="Een vereenvoudigd beeld van associaties. De gedachte aan de trein leidt via de fiets en de regen naar de brug."></svg>
+    <div class="trail" aria-live="polite"></div>
+    <div class="controls">
+      <button type="button" class="play">Afspelen</button>
+      <button type="button" class="next">Volgende stap</button>
+    </div>
+    <noscript>Een vereenvoudigd beeld van associaties. De gedachte aan de trein leidt via de fiets en de regen naar de brug.</noscript>
+  </figure>
+
   <p>Probeer voor de aardigheid maar eens een minuut nergens aan te denken. Ik ben dan al vrij snel benieuwd hoelang die minuut nog duurt.</p>
   <p>Als ik diezelfde vraag via een API aan een taalmodel stel, krijg ik waarschijnlijk ook ‘kwart voor acht’ terug. En dan?</p>
   <p>Dan kan ik mijn telefoon rustig wegleggen. Hoe lang ik ook wacht, vanuit die afgeronde aanroep komt er geen tweede berichtje over de brug. Zelfs als ik het model eerder in het gesprek over die werkzaamheden heb verteld en het die informatie in zijn antwoord over het hoofd heeft gezien.</p>
@@ -50,6 +64,17 @@
         <b>break</b>
     tekst.append(token)</code></pre>
   <p>Daar heb je dus al een <em>while-loop</em>. Die is nodig om in dit voorbeeld één antwoord te maken.</p>
+  <figure id="modelantwoord" class="diagram">
+    <figcaption>Taalmodel · één aanroep</figcaption>
+    <svg role="img" aria-label="Het model bouwt één antwoord op. Na het advies om 07.45 te vertrekken stopt de aanroep."></svg>
+    <div class="trail" aria-live="polite"></div>
+    <div class="controls">
+      <button type="button" class="play">Afspelen</button>
+      <button type="button" class="next">Volgende stap</button>
+    </div>
+    <noscript>Het model bouwt één antwoord op. Na het advies om 07.45 te vertrekken stopt de aanroep.</noscript>
+  </figure>
+
   <p>Je zou dat hele antwoord in principe kunnen narekenen. Dan moet je wel de exacte invoer, de gewichten en alle rekenstappen kennen, tot en met de afrondingen. Als de software bij het kiezen van een token gebruikmaakt van toeval, heb je ook de gebruikte toevalsgetallen nodig. Bij een gesloten model heb ik die gegevens niet.</p>
   <p>Wat ik zo bizar vind, is dat je dan iedere vermenigvuldiging kunt controleren en nog steeds niet aan die getallen ziet hoe ‘een bloedhekel aan rennen’ uiteindelijk heeft geleid tot het advies om tien minuten eerder van huis te gaan.</p>
   <p>Ik weet dat er geen magie aan te pas komt. Ik vind het behoorlijk magisch.</p>
@@ -65,6 +90,18 @@
   <p>De eerste loop maakte één antwoord. Deze tweede loop gebruikt een compleet antwoord als aanleiding voor een volgende gedachte. Ik noem die variabele nu wel heel gemakkelijk <code>gedachte</code>. Ik had hem ook <code>tekst</code> kunnen noemen. Voor de werking van mijn programma maakt dat niets uit.</p>
   <p>Stel dat ik dit laat draaien. Het model zou van de trein op het station kunnen komen, van het station op de fietsenstalling en van de fietsenstalling op de route ernaartoe. En dan komt misschien alsnog die brug ter sprake.</p>
   <p>De software rond het model noemen we ook wel het <em>harnas</em>. Daarin kan ik regelen hoeveel van het gesprek ik bewaar en welke hulpmiddelen het model mag gebruiken. Geef ik het ook de mogelijkheid om informatie over wegwerkzaamheden op te zoeken en mij een bericht te sturen, dan heb ik een eenvoudige AI-agent gebouwd.</p>
+  <figure id="agentlus" class="diagram">
+    <figcaption>Agent · het harnas herhaalt de aanroep</figcaption>
+    <svg role="img" aria-label="De agent controleert de route en voert de extra reistijd terug naar het model. Het nieuwe advies is 07.40."></svg>
+    <div class="trail" aria-live="polite"></div>
+    <div class="controls">
+      <button type="button" class="play">Afspelen</button>
+      <button type="button" class="next">Volgende stap</button>
+      <button type="button" class="stop">Stop agent</button>
+    </div>
+    <noscript>De agent controleert de route en voert de extra reistijd terug naar het model. Het nieuwe advies is 07.40.</noscript>
+  </figure>
+
   <p>En dan kan het dus gebeuren dat ik een kwartier nadat ik mijn telefoon heb weggelegd tóch een berichtje krijg.</p>
   <blockquote>Ik zat nog even na te denken over je trein van morgen. Heb je er rekening mee gehouden dat de brug misschien nog dicht is?</blockquote>
   <p>Als ik zo’n bericht krijg, zou ik al snel denken dat er aan de andere kant iemand aan me heeft zitten denken. Zeker als ik zelf die software niet had geschreven.</p>
