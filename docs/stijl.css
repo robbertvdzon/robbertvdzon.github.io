@@ -15,15 +15,23 @@ header b, h1 em {color:var(--rust)}
 footer {margin-top:4rem; border-top:1px solid var(--line)}
 a {color:var(--teal); text-underline-offset:.2em}
 a:hover {color:var(--rust)}
-header a,.hero,.row {text-decoration:none; color:inherit}
+header a,.blog,.row {text-decoration:none; color:inherit}
 h1,h2,.row {font:normal clamp(30px,3vw,40px)/1.12 Georgia,serif; text-wrap:balance}
 h1 {font-size:clamp(39px,5.1vw,65px); line-height:1.04; letter-spacing:-.03em; margin:.34em 0}
 h2 {margin:1.65em 0 .55em}
-.hero {display:grid; grid-template-columns:58% 36%; gap:6%; align-items:center; padding:clamp(32px,5vw,70px) 0; border-bottom:1px solid var(--line)}
-.hero svg,.hero img {width:100%; height:auto}
-.hero:hover {color:inherit}
-.hero strong {color:var(--teal)}
-.hero:hover strong {text-decoration:underline}
+.blog {display:grid; grid-template-columns:38% 1fr; gap:clamp(28px,5vw,60px); align-items:center; padding:clamp(28px,4vw,48px) 0; border-bottom:1px solid var(--line)}
+.blog:last-child {border-bottom:0}
+.blog h2 {margin:.3em 0 .4em}
+.blog p {margin:0 0 .8em}
+.blog strong {color:var(--teal)}
+.blog:hover {color:inherit}
+.blog:hover strong {text-decoration:underline}
+.beeld {display:grid; place-items:center; aspect-ratio:3/2; padding:14px; box-sizing:border-box; background:#fcf7eb; border:1px solid var(--line); border-radius:10px; overflow:hidden}
+.beeld img {width:100%; height:100%; object-fit:contain; min-height:0}
+.beeld img[src$=".webp"] {height:auto; mask:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.heel {white-space:nowrap}
+.verborgen {position:absolute; width:1px; height:1px; margin:0; overflow:hidden; clip-path:inset(50%)}
+.blogs + footer {margin-top:0}
 small {font: bold .76rem ui-monospace,Menlo,monospace; text-transform:uppercase; letter-spacing:.06em; color:var(--teal)}
 .row {display:block; position:relative; border-top:1px solid var(--line); padding:22px 40px 22px 0; font-size:clamp(23px,2.4vw,30px)}
 .row span {display:block; font: .9rem/1.5 system-ui,sans-serif; margin-top:.4em; color:#405858}
@@ -36,7 +44,7 @@ pre b {color:#ffd2a8}
 blockquote {margin:1.5em 0; border-left:3px solid var(--rust); padding-left:1em; font:italic 1.35rem/1.45 Georgia,serif}
 @media(max-width:720px){
   :root {font-size:17px}
-  .hero {display:block}
-  .hero svg,.hero img {display:none}
+  .blog {display:block}
+  .beeld {margin-bottom:1.2rem}
   header {font-size:14px}
 }
