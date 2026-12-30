@@ -20,7 +20,7 @@ h1,h2,.row {font:normal clamp(30px,3vw,40px)/1.12 Georgia,serif; text-wrap:balan
 h1 {font-size:clamp(39px,5.1vw,65px); line-height:1.04; letter-spacing:-.03em; margin:.34em 0}
 h2 {margin:1.65em 0 .55em}
 .hero {display:grid; grid-template-columns:58% 36%; gap:6%; align-items:center; padding:clamp(32px,5vw,70px) 0; border-bottom:1px solid var(--line)}
-.hero svg {width:100%}
+.hero svg,.hero img {width:100%; height:auto}
 .hero:hover {color:inherit}
 .hero strong {color:var(--teal)}
 .hero:hover strong {text-decoration:underline}
@@ -37,6 +37,6 @@ blockquote {margin:1.5em 0; border-left:3px solid var(--rust); padding-left:1em;
 @media(max-width:720px){
   :root {font-size:17px}
   .hero {display:block}
-  .hero svg {display:none}
+  .hero svg,.hero img {display:none}
   header {font-size:14px}
 }
