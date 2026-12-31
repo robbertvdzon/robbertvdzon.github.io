@@ -1,0 +1,28 @@
+<dialog id="credentials" aria-labelledby="keyTitle">
+<form id="keyForm" autocomplete="off">
+<h2 id="keyTitle">Je eigen Soniox-sleutel</h2>
+<p>Maak een aparte API-sleutel in de <a href="https://console.soniox.com/" target="_blank" rel="noopener noreferrer">Soniox Console</a>. Je betaalt voor de transcriptie via je eigen account.</p>
+<div class="qrActions">
+<button type="button" id="scanQR">QR-code scannen</button>
+<button type="button" id="showQR" hidden>QR-code tonen</button>
+</div>
+<button type="button" id="photoButton">QR-code via foto lezen</button>
+<input hidden id="photo" type="file" accept="image/*">
+<p id="photoHint" hidden>Kies ‘Maak foto’ en houd de QR-code midden in beeld. Deel de foto niet, want hij bevat je sleutel.</p>
+<label for="token">API-sleutel</label>
+<input id="token" type="password" placeholder="Plak je sleutel" autocomplete="off" spellcheck="false" required autofocus>
+<label class="remember"><input type="checkbox" id="remember"> Bewaar in deze browser</label>
+<p>Gebruik dit alleen op je eigen apparaat. De sleutel blijft dan leesbaar voor scripts op dit domein en mensen met toegang tot dit browserprofiel.</p>
+<p>De sleutel, audio en context gaan rechtstreeks naar Soniox. De tekst blijft ook in deze browser staan.</p>
+<p id="keyError" role="status"></p>
+<button type="button" id="forget">Sleutel verwijderen</button>
+<div class="row"><button id="dismissKey" type="button">Annuleer</button><button type="submit" class="primary">Gebruik sleutel</button></div>
+</form>
+</dialog>
+<dialog id="qrDialog" aria-labelledby="qrTitle">
+<h2 id="qrTitle"></h2>
+<p id="qrInfo" role="status"></p>
+<canvas id="qrCanvas" hidden aria-label="QR-code met je geheime Soniox-sleutel"></canvas>
+<video id="camera" autoplay playsinline muted hidden></video>
+<div class="row"><button id="closeQR" autofocus>Sluiten</button><button class="primary" id="reveal">Toon mijn sleutel</button></div>
+</dialog>

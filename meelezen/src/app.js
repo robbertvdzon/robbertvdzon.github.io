@@ -1,4 +1,4 @@
-import {addContext,Transcript,clean,vocabulary,meter} from './core.js'
+import {pcm16,addContext,Transcript,clean,vocabulary,meter} from './core.js'
 const $=id=>document.getElementById(id)
 import {normalizeName,demo,defaultTerms,speakerNames,check,connect,stopFrame,canStart,init,closeMessage,storagePrefix} from './connection.js'
 const pref=name=>storagePrefix+name
@@ -9,7 +9,7 @@ let current=[], active=null, selected=null, example=true
 const prefix=pref('meelezen:gesprek:')
 const conversations=new Map()
 const picker=$('conversations')
-const dateFormat=new Intl.DateTimeFormat('nl-NL',{dateStyle:'medium',timeStyle:'short'})
+const dateFormat=new Intl.DateTimeFormat('nl-NL',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})
 for(const key of Object.keys(localStorage)){
   if(!key.startsWith(prefix))continue
   try{
@@ -28,7 +28,7 @@ function persist(item){
 }
 function controls(){
   const items=[...conversations.values()].sort((a,b)=>b.created-a.created)
-  picker.replaceChildren()
+  picker.options.length=0
   for(const item of items){
     const first=item.turns.find(t=>t.text.trim())
     const preview=first&&clean(first.text,vocab.rules,item.order==='none'?undefined:normalizeName)||'Geen tekst'
@@ -143,7 +143,9 @@ $('turns').onclick=e=>{
   const node=caret?.offsetNode??range?.startContainer
   if(!node||node!==e.target.firstChild)return
   const offset=caret?.offset??range.startOffset
-  for(const match of node.textContent.matchAll(/[\p{L}\p{M}\p{N}]+(?:[-’'][\p{L}\p{M}\p{N}]+)*/gu)){
+  const words=/[A-Za-z0-9À-ÖØ-öø-ÿĀ-ž]+(?:[-’'][A-Za-z0-9À-ÖØ-öø-ÿĀ-ž]+)*/g
+  let match
+  while((match=words.exec(node.textContent))){
     if(offset>=match.index&&offset<=match.index+match[0].length)return openCorrection(match[0])
   }
 }
@@ -188,9 +190,9 @@ $('preferences').onsubmit=e=>{
   draw()
 }
 function updateMeter(samples){
-  const [time,cost]=meter(samples)
-  $('time').textContent=time
-  $('cost').textContent=cost
+  const values=meter(samples)
+  $('time').textContent=values[0]
+  $('cost').textContent=values[1]
 }
 function error(msg){
   $('error').textContent=msg
@@ -198,6 +200,7 @@ function error(msg){
 }
 function release(s){
   s.stream?.getTracks().forEach(t=>t.stop())
+  s.source?.disconnect?.()
   s.node?.disconnect()
   if(s.ctx && s.ctx.state!=='closed')s.ctx.close().catch(()=>{})
 }
@@ -231,7 +234,8 @@ function stop(s){
   $('status').textContent='Afronden…'
   $('start').disabled=true
   s.timer=setTimeout(()=>finish(s,'Geen eindbericht. De laatste woorden kunnen ontbreken.'),12000)
-  s.node.port.postMessage('flush')
+  if(s.legacy)transmit(s,null)
+  else s.node.port.postMessage('flush')
 }
 function transmit(s,pcm){
   if(s!==active)return
@@ -260,7 +264,9 @@ async function start(fresh=false){
   $('clear').disabled=true
   let stage='audio'
   try{
-    s.ctx=new AudioContext({sampleRate:16000})
+    if(!navigator.mediaDevices?.getUserMedia)return finish(s,'Deze browser heeft geen live microfoontoegang. Open de pagina rechtstreeks in Safari op een apparaat met microfoonondersteuning.')
+    const Context=window.AudioContext||window.webkitAudioContext
+    try{s.ctx=new Context({sampleRate:16000})}catch{s.ctx=new Context()}
     await s.ctx.resume()
     if(s!==active)return
     stage='server'
@@ -268,15 +274,27 @@ async function start(fresh=false){
     if(problem)return finish(s,problem)
     if(s!==active)return
     stage='module'
-    await s.ctx.audioWorklet.addModule(new URL('./mic.js',import.meta.url).href)
+    s.legacy=!s.ctx.audioWorklet||!window.AudioWorkletNode||s.ctx.sampleRate!==16000
+    if(!s.legacy){
+      try{await s.ctx.audioWorklet.addModule(new URL('./mic.js',document.baseURI).href)}
+      catch{s.legacy=true}
+    }
     if(s!==active)return
     stage='mic'
     s.stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,noiseSuppression:true}})
     if(s!==active)return release(s)
     s.stream.getAudioTracks()[0].onended=()=>{if(s===active&&!s.stopping)stop(s)}
     stage='module'
-    s.node=new AudioWorkletNode(s.ctx,'recorder')
-    s.node.port.onmessage=e=>transmit(s,e.data)
+    if(s.legacy){
+      s.node=s.ctx.createScriptProcessor(4096,1,1)
+      const convert=pcm16(s.ctx.sampleRate)
+      s.node.onaudioprocess=e=>{
+        if(active===s&&!s.stopping)transmit(s,convert(e.inputBuffer.getChannelData(0)))
+      }
+    }else{
+      s.node=new AudioWorkletNode(s.ctx,'recorder')
+      s.node.port.onmessage=e=>transmit(s,e.data)
+    }
     s.node.onprocessorerror=()=>finish(s,'De microfoon kon niet worden verwerkt.')
     stage='server'
     const ws=s.ws=connect(vocab,packet=>{
@@ -287,7 +305,7 @@ async function start(fresh=false){
       if(packet.ready){
         s.ready=true
         if(fresh||!selected){
-          selected={id:crypto.randomUUID(),created:Date.now(),turns:[],samples:0,order:$('order').value}
+          selected={id:Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-'),created:Date.now(),turns:[],samples:0,order:$('order').value}
           picker.closest('section').hidden=true
         }
         example=false
@@ -298,7 +316,8 @@ async function start(fresh=false){
         draw()
         try{
           s.source=s.ctx.createMediaStreamSource(s.stream)
-          s.source.connect(s.node).connect(s.ctx.destination)
+          s.source.connect(s.node)
+          s.node.connect(s.ctx.destination)
           s.audioTimer=setTimeout(()=>finish(s,'De browser levert geen microfoonaudio. Controleer het invoerapparaat en start opnieuw.'),5000)
         }catch(err){
           finish(s,'De browser kan de microfoon niet met de audiomodule verbinden ('+err.name+').')

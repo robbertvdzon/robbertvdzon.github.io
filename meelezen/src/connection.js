@@ -7,7 +7,7 @@ export const demo=[
 ]
 export const defaultTerms=''
 export const normalizeName=s=>s
-export const storagePrefix='meelezen-pages:'+new URL('.',import.meta.url).pathname+':'
+export const storagePrefix='meelezen-pages:'+new URL('.',document.baseURI).pathname+':'
 export const speakerNames=['first','second'].map(id=>localStorage.getItem(storagePrefix+id)||'')
 export const stopFrame=''
 const $=id=>document.getElementById(id)
@@ -78,7 +78,8 @@ export function canStart(){
 }
 export const check=()=>getKey()?null:'Stel eerst je Soniox-sleutel in.'
 export const closeMessage=()=>'Verbinding met Soniox verbroken. Controleer je internetverbinding en sleutel.'
-export function connect({terms,text},receive){
+export function connect(vocab,receive){
+  const terms=vocab.terms,text=vocab.text
   const ws=new WebSocket('wss://stt-rt.soniox.com/transcribe-websocket',['soniox-api-key',getKey()])
   const context={}
   if(terms.length)context.terms=terms

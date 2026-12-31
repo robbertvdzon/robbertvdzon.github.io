@@ -1,0 +1,37 @@
+<main id="scroll" tabindex="0" aria-label="Gesprek">
+<div class="wrap">
+<div id="demo">Voorbeeldgesprek</div>
+<div id="turns" aria-live="polite" aria-relevant="additions"></div>
+<p id="empty" hidden>Wachten op de eerste woorden…</p>
+</div>
+</main>
+<footer><div class="wrap">
+<p id="storageError" role="alert" hidden>Opslaan lukt niet. Houd dit tabblad open en kopieer de tekst die je wilt bewaren.</p>
+<p id="error" role="alert" hidden></p>
+<div id="dock">
+<button id="start" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3"/></svg><span>Start gesprek</span></button>
+<button id="new" hidden aria-label="Nieuw gesprek" title="Nieuw gesprek"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Nieuw gesprek</span></button>
+<div id="record"><span id="status" role="status">Microfoon uit</span><meter id="level" min="0" max="1" value="0" hidden></meter></div>
+<div class="typeControls">
+<button id="smaller" aria-label="Kleinere tekst">A−</button><button id="larger" aria-label="Grotere tekst">A+</button>
+</div>
+<button id="menuButton" aria-label="Menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button>
+</div>
+</div></footer>
+<dialog id="menu" aria-labelledby="menuTitle">
+<div class="row"><h2 id="menuTitle">Meelezen</h2><button id="closeMenu" autofocus>Sluiten</button></div>
+<div class="meter"><span id="time">00:00</span><span id="cost">≈ $0,00000</span></div>
+<section class="library" hidden>
+<label for="conversations">Gesprekken</label>
+<select id="conversations" aria-label="Gesprekken op dit apparaat"></select>
+</section>
+<label for="order">Sprekers</label>
+<select id="order" aria-label="Sprekerindeling"><option value="normal">Sprekers</option><option value="swap">Namen wisselen</option><option value="none">Alleen nummers</option></select>
+<label class="follow"><input id="follow" type="checkbox" checked> Automatisch meescrollen</label>
+<button id="edit">Namen en context</button>
+<button id="quick">Woord of zin toevoegen</button>
+<button id="manage" aria-haspopup="dialog">Soniox-sleutel instellen</button>
+<p id="keyState"></p>
+<button id="clear" disabled>Gesprek wissen</button>
+<small>Vraag vooraf toestemming. Audio en context gaan naar Soniox. Tekst blijft in deze browser tot je die wist. Geschat $0,12 per uur.</small>
+</dialog>
