@@ -126,3 +126,12 @@ article p{cursor:text}
 .speakers label{min-width:0}
 .speakers input{width:100%;height:auto;padding:10px;font:inherit;color:inherit;background:#1a2328;border:1px solid #405057;border-radius:10px}
 #order{max-width:48%;text-overflow:ellipsis}
+.qrActions{display:flex;flex-wrap:wrap;gap:8px}
+.qrActions button{color:var(--mint);flex:1 0 auto}
+#qrDialog{max-width:440px}
+#qrInfo{margin:12px 0;font-size:16px}
+#qrCanvas,#camera{display:block;width:min(100%,52dvh);aspect-ratio:1;margin:0 auto;object-fit:cover}
+#qrCanvas{image-rendering:pixelated}
+#camera{background:#000;border-radius:12px}
+#qrDialog button{padding:0 12px}
+#credentials .row{position:sticky;bottom:0;background:var(--bg);padding:8px 0}

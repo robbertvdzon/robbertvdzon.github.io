@@ -1,3 +1,4 @@
+import {initQR,validKey} from './qr.js'
 export const demo=[
   {id:1,text:'Zullen we morgen samen naar de markt gaan?'},
   {id:2,text:'Graag! Hoe laat spreken we af?'},
@@ -16,7 +17,7 @@ const getKey=()=>temporary||localStorage.getItem(store)||''
 
 function refresh(){
   $('manage').textContent=getKey()?'Soniox-sleutel wijzigen':'Soniox-sleutel instellen'
-  $('forget').hidden=!getKey()
+  $('forget').hidden=$('showQR').hidden=!getKey()
   $('keyState').textContent=temporary?'Alleen dit tabblad':getKey()?'Bewaard in deze browser':'Nog geen sleutel'
 }
 function open(){
@@ -26,6 +27,7 @@ function open(){
   $('credentials').showModal()
 }
 export function init(error){
+  initQR(getKey)
   const ids=['first','second']
   $('edit').addEventListener('click',()=>ids.forEach((id,i)=>{$(id).value=speakerNames[i]}))
   $('preferences').addEventListener('submit',()=>{
@@ -51,7 +53,7 @@ export function init(error){
   $('keyForm').onsubmit=e=>{
     e.preventDefault()
     const value=$('token').value.trim()
-    if(!/^[A-Za-z0-9._~-]+$/.test(value)||value==='soniox-api-key'){
+    if(!validKey(value)){
       $('keyError').textContent='Plak alleen de sleutel, zonder aanhalingstekens of spaties.'
       return
     }
