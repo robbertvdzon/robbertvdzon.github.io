@@ -135,3 +135,21 @@ article p{cursor:text}
 #camera{background:#000;border-radius:12px}
 #qrDialog button{padding:0 12px}
 #credentials .row{position:sticky;bottom:0;background:var(--bg);padding:8px 0}
+
+dialog:not([open]){display:none!important}
+.oldSafari dialog[open]{display:block;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:92vw;max-width:540px;max-height:88vh;overflow:auto;-webkit-overflow-scrolling:touch;z-index:10;color:#f6fafb}
+.oldSafari #qrDialog[open]{z-index:12;box-shadow:0 0 0 120vmax rgba(0,0,0,.7)}
+.oldSafari.modalOpen:before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);z-index:9}
+.oldSafari #camera,.oldSafari #qrCanvas{width:100%;max-width:340px}
+.oldSafari .wrap{width:94%;max-width:1080px}
+.oldSafari .tools button,.oldSafari .qrActions button,.oldSafari .actions>*{margin:3px}
+.oldSafari main{min-height:0;-webkit-overflow-scrolling:touch}
+.oldSafari header,.oldSafari footer,.oldSafari section{flex-shrink:0}
+.oldSafari footer{padding:10px 0}
+.oldSafari button,.oldSafari select{-webkit-appearance:none}
+.oldSafari #keyBar,.oldSafari .bar,.oldSafari .library{margin:0 auto}
+.oldSafari .remember input{margin-right:8px}
+.oldSafari #credentials .row{position:static}
+#photoButton{margin-top:8px;color:var(--mint)}
+#credentials #photoHint{color:#ffca88}
+.oldSafari #qrDialog[open]{z-index:15}
