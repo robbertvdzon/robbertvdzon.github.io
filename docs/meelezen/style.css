@@ -153,3 +153,67 @@ dialog:not([open]){display:none!important}
 #photoButton{margin-top:8px;color:var(--mint)}
 #credentials #photoHint{color:#ffca88}
 .oldSafari #qrDialog[open]{z-index:15}
+
+:root{--bg:#0e1417;--mint:#83f0d7}
+#scroll{min-height:0}
+#scroll .wrap,footer .wrap{width:calc(100% - 64px);max-width:1120px}
+#scroll .wrap{padding:28px 0}
+#demo{display:flex;align-items:center;font-size:15px;margin-bottom:26px}
+#demo:before{content:'';width:24px;height:2px;background:var(--soft);margin-right:10px}
+#turns article{border:0;padding:0;margin:0 0 26px;word-break:break-word}
+#turns article:last-child{margin:0}
+#turns b{display:flex;align-items:center;text-transform:none;font-size:18px;line-height:1.3;letter-spacing:0;font-weight:650}
+#turns b:before{content:'';width:10px;height:10px;border-radius:50%;background:currentColor;margin-right:10px;flex-shrink:0}
+#turns p{line-height:1.3;letter-spacing:-.012em;font-weight:500;margin-top:5px}
+#turns .c2{color:#ffd39e}
+body footer,.oldSafari footer{padding:10px 0;padding-bottom:calc(10px + env(safe-area-inset-bottom));background:#151d21}
+#dock,.typeControls{display:flex;align-items:center}
+#dock{width:100%;white-space:nowrap}
+#dock button{height:48px;min-height:48px;min-width:46px;font-size:17px;border-radius:14px;gap:0}
+#dock #start{border-radius:26px;padding:0 20px;font-size:18px}
+#dock #start.active{background:#ffb1ab}
+#start:before,#start svg,#new svg,#menuButton svg{margin-right:9px}
+#dock #new{border:0;background:transparent;color:var(--mint);margin-left:6px;padding:0 10px}
+#record{margin:0 12px;color:var(--soft);font-size:15px}
+#record meter{height:9px;width:62px}
+#start:not(.active)~#record{display:none}
+.typeControls{margin-left:auto;background:#202b31;border-radius:14px}
+#dock .typeControls button{width:54px;background:none;border:0;padding:0}
+#dock #larger{font-size:21px}
+#dock #smaller{font-size:16px}
+.typeControls:before{content:'';height:22px;width:1px;background:#415057;order:1}
+#larger{order:2}
+#dock #menuButton{margin-left:12px}
+#dock button:active{opacity:.7}
+footer p{margin:0 0 10px;overflow-wrap:anywhere}
+#menu .row{margin:0}
+#menu .meter{margin:0 0 16px}
+#menu .library{display:block;padding:0 0 16px}
+#menu label{margin:14px 0 6px}
+#menu button,#menu select{font-size:16px;min-height:46px}
+#menu>button,#menu select{width:100%;max-width:100%;text-align:left;justify-content:flex-start;padding:0 14px;margin:6px 0;background:#1a2328;border:1px solid #344149}
+#menu>button{margin:10px 0 0}
+#menu .follow{display:flex;align-items:center;margin-bottom:16px}
+#menu .follow input{margin:0 10px 0 0}
+#menu #keyState{margin:4px 0 0 14px}
+#menu #clear{color:#ffb1ab}
+#menu #clear:disabled{display:none}
+#menu select{-webkit-appearance:menulist}
+@media(max-width:680px){
+  #scroll .wrap,footer .wrap{width:calc(100% - 32px)}
+  #scroll .wrap{padding:20px 0}
+  #turns article{margin-bottom:20px}
+  #turns b{font-size:16px}
+  #dock #start{font-size:16px;padding:0 14px}
+  #new span,#menuButton span,#start svg{display:none}
+  #new svg,#menuButton svg{margin:0}
+  #dock #menuButton,#dock #new{margin-left:6px;padding:0}
+  #dock .typeControls button{width:46px}
+  #record{margin:0 6px;font-size:13px}
+}
+@media(max-width:360px){
+  #scroll .wrap,footer .wrap{width:calc(100% - 18px)}
+  #dock #start{font-size:15px;padding:0 9px}
+  #dock button,#dock .typeControls button{min-width:42px;width:42px}
+  #dock #start{width:auto}
+}
