@@ -12,18 +12,51 @@ export const speakerNames=['first','second'].map(id=>localStorage.getItem(storag
 export const stopFrame=''
 const $=id=>document.getElementById(id)
 const store=storagePrefix+'soniox'
-let temporary=''
-const getKey=()=>temporary||localStorage.getItem(store)||''
+const getKey=()=>localStorage.getItem(store)||''
 
+let cancelTest
 function refresh(){
-  $('manage').textContent=getKey()?'Soniox-sleutel wijzigen':'Soniox-sleutel instellen'
-  $('forget').hidden=$('showQR').hidden=!getKey()
-  $('keyState').textContent=temporary?'Alleen dit tabblad':getKey()?'Bewaard in deze browser':'Nog geen sleutel'
+  cancelTest?.()
+  $('testResult').textContent=''
+  const present=!!getKey()
+  $('testKey').hidden=$('forget').hidden=$('showQR').hidden=!present
+  $('keyState').textContent=present?'Bewaard':'Ontbreekt'
+  $('keyPresence').textContent=present?'Bewaard in deze browser':'Geen sleutel aanwezig'
+}
+function testKey(){
+  // Verify a complete recognition round trip with generated silence only.
+  const button=$('testKey'), result=$('testResult')
+  let ws,done=false
+  const timer=setTimeout(()=>end('Geen antwoord. Controleer je verbinding.'),10000)
+  function end(message){
+    if(done)return
+    done=true
+    clearTimeout(timer)
+    ws?.close()
+    button.disabled=false
+    result.textContent=message
+    cancelTest=null
+  }
+  cancelTest=()=>end('')
+  button.disabled=true
+  result.textContent='Opgeslagen sleutel testen…'
+  try{
+    ws=connect({terms:[],text:''},packet=>{
+      if(done)return
+      if(packet.error_code)return end(packet.reason||'Soniox meldt een fout.')
+      if(packet.ready){
+        ws.send(new Int16Array(3200))
+        ws.send(stopFrame)
+      }
+      if(packet.finished)end('Sleutel werkt. Soniox heeft de test afgerond.')
+    })
+    ws.onclose=()=>end('Test mislukt. Controleer je verbinding en sleutel.')
+  }catch{end('De verbinding met Soniox is mislukt.')}
 }
 function open(){
   refresh()
   $('keyError').textContent=''
-  $('remember').checked=!!localStorage.getItem(store)
+  $('testKey').onclick=testKey
   $('credentials').showModal()
 }
 export function init(error){
@@ -41,11 +74,11 @@ export function init(error){
   refresh()
   $('manage').onclick=open
   $('dismissKey').onclick=()=>$('credentials').close()
-  $('credentials').onclose=()=>{$('token').value=''}
+  $('credentials').onclose=()=>{cancelTest?.();$('token').value=''}
   $('forget').onclick=()=>{
-    temporary=''
+    if(!confirm('Sleutel uit deze browser verwijderen?'))return
     localStorage.removeItem(store)
-    $('remember').checked=false
+
     $('token').value=''
     $('keyError').textContent='Sleutel verwijderd uit deze browser.'
     refresh()
@@ -58,13 +91,13 @@ export function init(error){
       return
     }
     try{
-      if($('remember').checked)localStorage.setItem(store,value)
-      else localStorage.removeItem(store)
+      localStorage.setItem(store,value)
+      if(getKey()!==value)throw Error()
     }catch{
-      $('keyError').textContent='Opslaan lukt niet. Zet het vinkje uit om de sleutel eenmalig te gebruiken.'
+      $('keyError').textContent='Opslaan lukt niet. Controleer of Safari websitegegevens mag bewaren.'
       return
     }
-    temporary=$('remember').checked?'':value
+
     $('credentials').close()
     refresh()
     error('')

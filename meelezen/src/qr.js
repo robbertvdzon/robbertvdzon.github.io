@@ -49,7 +49,7 @@ export function initQR(getKey){
       if(qr.isDark(y,x))ctx.fillRect((x+4)*size,(y+4)*size,size,size)
     }
     $('reveal').hidden=true
-    $('qrInfo').textContent='Kies op je andere apparaat in Meelezen ‘Soniox-sleutel instellen’ en ‘QR-code scannen’. De code verdwijnt hier na 1 minuut.'
+    $('qrInfo').textContent='Kies op je andere apparaat in Meelezen ‘Soniox-sleutel’ en ‘QR-code scannen’. De code verdwijnt hier na 1 minuut.'
     canvas.hidden=false
     clearTimeout(timer)
     timer=setTimeout(stop,60000)
@@ -65,8 +65,8 @@ export function initQR(getKey){
     }
     stop()
     $('token').value=key
-    $('keyError').textContent='Sleutel gescand. Kies ‘Gebruik sleutel’ om te bevestigen.'
-    $('remember').focus()
+    $('keyError').textContent='Sleutel gescand. Kies ‘Opslaan’ om te bevestigen.'
+    $('keyForm').querySelector('.primary').focus()
     return true
   }
   $('photoButton').onclick=()=>{

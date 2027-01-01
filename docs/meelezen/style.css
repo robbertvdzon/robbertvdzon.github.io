@@ -174,43 +174,73 @@ header{padding:10px 0;padding-top:calc(10px + env(safe-area-inset-top));flex-shr
 #record{margin:0 12px;color:var(--soft);font-size:15px}
 #record meter{height:9px;width:62px}
 #start:not(.active)~#record{display:none}
-.typeControls{margin-left:auto;background:#202b31;border-radius:14px}
-#dock .typeControls button{width:54px;background:none;border:0;padding:0}
-#dock #larger{font-size:21px}
-#dock #smaller{font-size:16px}
-.typeControls:before{content:'';height:22px;width:1px;background:#415057;order:1}
-#larger{order:2}
 #dock #menuButton{margin-left:12px}
 #dock button:active{opacity:.7}
 header p{margin:0 0 10px;overflow-wrap:anywhere}
-#menu .row{margin:0}
-#menu .meter{margin:0 0 16px}
-#menu .library{display:block;padding:0 0 16px}
-#menu label{margin:14px 0 6px}
-#menu button,#menu select{font-size:16px;min-height:46px}
-#menu>button,#menu select{width:100%;max-width:100%;text-align:left;justify-content:flex-start;padding:0 14px;margin:6px 0;background:#1a2328;border:1px solid #344149}
-#menu>button{margin:10px 0 0}
-#menu .follow{display:flex;align-items:center;margin-bottom:16px}
+#dock #quick{order:0;margin:0 0 0 auto;padding:0 16px}
+#dock #menuButton{padding:0 11px}
+#menuButton svg{margin:0;width:24px;height:24px}
+#menu .row,#usage .row{margin:0}
+dialog h2{font-size:23px}
+dialog h3{margin:20px 0 8px;color:var(--soft);font-size:15px;font-weight:600}
+.block,#conversations details{background:#182226;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.block>button,.setting,#conversations button,#conversations summary,#menu .follow{display:flex;align-items:center;text-align:left;justify-content:space-between;width:100%;margin:0;padding:13px 16px;min-height:56px;font-size:17px;border:none;border-radius:0;background:transparent}
+.block>*+*,#conversations button+button,#conversations details button{border-top:1px solid var(--line)}
+.block>button span{font-size:15px;color:var(--soft);margin-left:8px;font-weight:450;text-align:right}
+.block>button:after{content:'›';font-size:23px;color:var(--mint);margin-left:12px}
+.block>button span{margin-left:auto;padding-left:8px}
+#menu .follow{font-size:16px;justify-content:flex-start;font-weight:450}
 #menu .follow input{margin:0 10px 0 0}
-#menu #keyState{margin:4px 0 0 14px}
-#menu #clear{color:#ffb1ab}
-#menu #clear:disabled{display:none}
-#menu select{-webkit-appearance:menulist}
+.setting strong{margin-right:auto}
+#fontSize{margin:0 10px;font-variant-numeric:tabular-nums}
+#larger{font-size:20px}
+#menu .meter{margin:18px 0 8px}
+#menu #clear{color:#ffb1ab;background:transparent;border:none;padding:0}
+#clear:disabled{display:none}
+#usage .row{position:sticky;top:-1px;background:var(--bg);z-index:1;padding-bottom:12px}
+#periods{display:flex;margin:8px 0 14px}
+#periods button{flex:1}
+#periods button+button{margin-left:8px}
+#periods [aria-pressed=true]{color:#10231f;background:var(--mint)}
+#conversations{font-variant-numeric:tabular-nums;line-height:1.35}
+#conversations button{background:#182226}
+#conversations>button{margin-top:5px;border-radius:14px}
+#conversations button:hover:enabled,#conversations summary:hover{background:#243236}
+#conversations button:disabled{opacity:1}
+#conversations b{color:var(--mint);font-size:15px;margin-left:10px;white-space:nowrap}
+#conversations small{margin-top:4px;font-size:14px;font-weight:450}
+#conversations details{margin:12px 0}
+#conversations summary{cursor:pointer;background:#203135;font-weight:650}
+#conversations summary::-webkit-details-marker{display:none}
+#conversations summary:before{content:'›';color:var(--mint);margin-right:12px;font-size:23px}
+#conversations details[open] summary:before{transform:rotate(90deg)}
+#conversations summary span{flex:1}
+#conversations>p{margin-top:20px}
+#correction #desired{font-size:18px;margin:16px 0 10px}
+#keyPresence{font-size:16px}
+#credentials .setting{padding:12px 0}
+#testResult{color:var(--mint)}
+#settings summary{cursor:pointer;padding:12px 0;color:var(--mint)}
+#settings #order{max-width:100%;margin-bottom:10px}
+#settings textarea{font-size:17px;line-height:1.5}
 @media(max-width:680px){
-  #scroll .wrap,header .wrap{width:calc(100% - 32px)}
+  #scroll .wrap,header .wrap{width:calc(100% - 24px)}
   #scroll .wrap{padding:20px 0}
   #turns article{margin-bottom:20px}
   #turns b{font-size:16px}
   #dock #start{font-size:16px;padding:0 14px}
-  #new span,#menuButton span,#start svg{display:none}
-  #new svg,#menuButton svg{margin:0}
-  #dock #menuButton,#dock #new{margin-left:6px;padding:0}
-  #dock .typeControls button{width:46px}
+  #start svg{display:none}
+  #dock #menuButton,#dock #new{margin-left:5px;padding:0 7px}
+  #dock #quick{padding:0 9px}
   #record{margin:0 6px;font-size:13px}
+  .block>button,.setting,#conversations button,#conversations summary,#menu .follow{padding:11px;font-size:16px}
 }
-@media(max-width:360px){
-  #scroll .wrap,header .wrap{width:calc(100% - 18px)}
-  #dock #start{font-size:15px;padding:0 9px}
-  #dock button,#dock .typeControls button{min-width:42px;width:42px}
-  #dock #start{width:auto}
+@media(max-width:380px){
+  #dock button,#dock #start{font-size:15px}
+  #dock #start{padding:0 10px}
+  #dock #new{margin:0;padding:0 6px}
+  #record{font-size:12px;width:62px;white-space:normal;overflow-wrap:break-word}
+  dialog{padding:14px}
+  #menu .setting button{padding:0 9px}
+  #conversations b{font-size:13px}
 }

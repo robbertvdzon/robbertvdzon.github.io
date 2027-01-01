@@ -43,3 +43,18 @@ test('oude Safari zet 44,1 en 48 kHz in losse buffers om naar 16 kHz',async()=>{
     assert.equal(total,16000)
   }
 })
+
+import {periods,speakers,duration} from '../src/usage.js'
+test('kosten over middernacht, maandgrens, hervatten en oude gesprekken',()=>{
+  const at=+new Date(2026,0,31,23,59,59)
+  const items=[{id:'a',sessions:[{at,samples:32000},{at:at+86400000,samples:8000}]},
+    {id:'b',created:at,samples:16000}]
+  for(const monthly of [true,false]){
+    const result=periods(items,monthly)
+    assert.deepEqual(result.map(g=>g.total),[24000,32000])
+    assert.deepEqual(result.map(g=>g.rows.size),[1,2])
+  }
+  assert.equal(speakers({turns:[1,2,1,3].map(id=>({id,text:'Hoi'}))}),'3 sprekers')
+  assert.equal(duration(3600*16000),'1 u')
+  assert.equal(duration(61*16000),'1 min 1 sec')
+})

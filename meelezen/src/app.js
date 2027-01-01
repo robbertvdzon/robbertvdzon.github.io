@@ -1,3 +1,4 @@
+import {sessions,showUsage} from './usage.js'
 import {pcm16,addContext,Transcript,clean,vocabulary,meter} from './core.js'
 const $=id=>document.getElementById(id)
 import {normalizeName,demo,defaultTerms,speakerNames,check,connect,stopFrame,canStart,init,closeMessage,storagePrefix} from './connection.js'
@@ -8,8 +9,6 @@ let size=Number(localStorage[pref('typeSize')])||(innerWidth<680?26:34)
 let current=[], active=null, selected=null, example=true
 const prefix=pref('meelezen:gesprek:')
 const conversations=new Map()
-const picker=$('conversations')
-const dateFormat=new Intl.DateTimeFormat('nl-NL',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})
 for(const key of Object.keys(localStorage)){
   if(!key.startsWith(prefix))continue
   try{
@@ -27,21 +26,32 @@ function persist(item){
   $('storageError').hidden=![...conversations.values()].some(c=>c.unsaved)
 }
 function controls(){
-  const items=[...conversations.values()].sort((a,b)=>b.created-a.created)
-  picker.options.length=0
-  for(const item of items){
-    const first=item.turns.find(t=>t.text.trim())
-    const preview=first&&clean(first.text,vocab.rules,item.order==='none'?undefined:normalizeName)||'Geen tekst'
-    const title=dateFormat.format(item.created)+' · '+preview.slice(0,55)
-    picker.add(new Option(title,item.id))
-  }
-  picker.closest('section').hidden=!items.length
-  if(selected)picker.value=selected.id
-  picker.disabled=!!active
-  if($('manage'))$('manage').disabled=!!active
-  $('new').hidden=!!active||!selected
+  $('number').textContent=String(conversations.size)
+  $('termCount').textContent=String(vocab.terms.length)
+  $('history').disabled=$('manage').disabled=!!active
+  $('new').hidden=!!active
   $('clear').disabled=!!active||!selected
-  if(!active)$('start').querySelector('span').textContent=selected?'Verder gaan':'Start gesprek'
+  if(!active)$('start').querySelector('span').textContent='Start'
+}
+let mode='day'
+function displayUsage(){
+  const items=[...conversations.values()].sort((a,b)=>b.created-a.created)
+  showUsage(items,mode,active?null:item=>{
+    $('usage').close()
+    select(item)
+  },selected?.id)
+}
+for(const id of ['history','expenses','day','month']){
+  $(id).onclick=()=>{
+    mode=id==='expenses'?'day':id
+    if(active)snapshot(active)
+    displayUsage()
+    if(!$('usage').hasAttribute('open')){
+      $('menu').close()
+      $('usage').showModal()
+    }
+    $('usage').scrollTop=0
+  }
 }
 function select(item){
   selected=item
@@ -54,16 +64,22 @@ function select(item){
   draw()
   $('scroll').scrollTop=0
 }
-picker.onchange=()=>select(conversations.get(picker.value))
+
 $('new').onclick=()=>start(true)
 function snapshot(s){
   if(!s.ready)return
   const turns=selected.turns.concat(current)
-  if(turns.length||s.samples)persist({...selected,turns,samples:selected.samples+s.samples,order:$('order').value})
+  if(turns.length||s.samples){
+    const previous=selected.samples||0
+    const parts=previous?sessions(selected):[]
+    persist({...selected,turns,samples:previous+s.samples,order:$('order').value,
+      sessions:s.samples?[...parts,{at:s.started,samples:s.samples}]:parts})
+  }
 }
 function resize(delta){
   size=Math.max(18,Math.min(64,size+delta))
   document.documentElement.style.setProperty('--size',size+'px')
+  $('fontSize').textContent=size
   $('smaller').disabled=size===18
   $('larger').disabled=size===64
   localStorage[pref('typeSize')]=size
@@ -117,6 +133,7 @@ $('clear').onclick=()=>{
 function openCorrection(heard=''){
   $('quickError').textContent=''
   $('heard').value=heard
+  $('sourcePhrase').textContent=heard?'Vervangt ‘'+heard+'’ in de tekst.':''
   $('desired').value=''
   $('correction').showModal()
   $('desired').focus()
@@ -160,7 +177,7 @@ $('quickForm').onsubmit=e=>{
     vocab=vocabulary(list,note)
     $('correction').close()
     getSelection().removeAllRanges()
-    if(!active)controls()
+    controls()
     draw()
   }catch(err){
     $('quickError').textContent=err instanceof DOMException?'Opslaan in deze browser lukt niet.':err.message
@@ -186,7 +203,7 @@ $('preferences').onsubmit=e=>{
   localStorage[pref('note')]=note=$('note').value
   vocab=vocabulary(list,note)
   $('settings').close()
-  if(!active)controls()
+  controls()
   draw()
 }
 function updateMeter(samples){
@@ -221,6 +238,7 @@ function finish(s,msg=''){
     updateMeter(selected?.samples||0)
   }
   controls()
+  if($('usage').hasAttribute('open'))displayUsage()
   $('status').textContent='Microfoon uit'
   $('level').hidden=true
   $('start').disabled=false
@@ -304,9 +322,10 @@ async function start(fresh=false){
         (packet.reason||'De transcriptie is onderbroken.')+(packet.reference?' Referentie '+packet.reference:''))
       if(packet.ready){
         s.ready=true
+        s.started=Date.now()
         if(fresh||!selected){
           selected={id:Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-'),created:Date.now(),turns:[],samples:0,order:$('order').value}
-          picker.closest('section').hidden=true
+
         }
         example=false
         $('status').textContent='Luistert'

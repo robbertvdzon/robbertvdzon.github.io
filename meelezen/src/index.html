@@ -17,25 +17,23 @@
 <dialog id="correction" aria-labelledby="quickTitle">
 <form id="quickForm">
 <h2 id="quickTitle">Woord of zin toevoegen</h2>
-<p>Tip: tik op een woord in de tekst of selecteer een zin.</p>
-<label for="heard">Verkeerd verstaan (optioneel)</label>
-<input id="heard" placeholder="Zonne meer" autocomplete="off">
-<label for="desired">Juiste tekst</label>
-<input id="desired" placeholder="Zonnemeer" autocomplete="off" required autofocus>
-<p>De correctie geldt direct voor alle gesprekken in deze browser. Soniox krijgt de juiste tekst bij de volgende start of hervatting.</p>
+<input type="hidden" id="heard">
+<input id="desired" aria-label="Woord of zin" placeholder="Typ wat je zegt" autocomplete="off" required autofocus>
+<p id="sourcePhrase"></p>
+<p>Soniox krijgt deze context bij de volgende start.</p>
 <p id="quickError" role="alert"></p>
 <div class="row"><button id="dismiss" type="button">Annuleer</button><button class="primary" type="submit">Bewaar</button></div>
 </form>
 </dialog>
 <dialog id="settings">
 <form id="preferences">
-<h2>Namen en context</h2>
-<div class="speakers"><label>Spreker 1<input id="first" placeholder="Naam" maxlength="40"></label><label>Spreker 2<input id="second" placeholder="Naam" maxlength="40"></label></div><label for="names">Namen en correcties</label>
+<h2>Context en sprekers</h2>
+<label for="names">Woorden en zinnen</label>
 <p>Eén per regel. Corrigeer direct met bijvoorbeeld <strong>Zonne meer = Zonnemeer</strong>.</p>
 <textarea id="names" rows="5" spellcheck="false"></textarea>
 <label for="note">Waar gaat het gesprek over?</label>
 <textarea id="note" rows="3" placeholder="Bijvoorbeeld een bijeenkomst van de Historische Kring Heemskerk"></textarea>
-<p>Deze gegevens blijven in deze browser en gaan bij elke nieuwe start naar Soniox. Wis de velden en bewaar om ze te verwijderen.</p>
+<details><summary>Sprekers instellen</summary><div class="speakers"><label>Spreker 1<input id="first" placeholder="Naam" maxlength="40"></label><label>Spreker 2<input id="second" placeholder="Naam" maxlength="40"></label></div><select id="order" aria-label="Sprekerindeling"><option value="normal">Sprekers</option><option value="swap">Namen wisselen</option><option value="none">Alleen nummers</option></select></details><p>Deze gegevens blijven in deze browser en gaan bij elke nieuwe start naar Soniox. Wis de velden en bewaar om ze te verwijderen.</p>
 
 <div class="row"><button id="cancel" type="button">Annuleer</button><span id="count"></span><button class="primary" id="save">Bewaar</button></div>
 </form>
