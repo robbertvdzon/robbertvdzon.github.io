@@ -8,19 +8,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101619">
 <title>Meelezen • Live ondertiteling</title>
-<link rel="stylesheet" href="./style.css?v=d57f9e7c7083">
-<script defer src="./meelezen.js?v=d57f9e7c7083"></script>
+<link rel="stylesheet" href="./style.css?v=623bdc6f9bfa">
+<script defer src="./meelezen.js?v=623bdc6f9bfa"></script>
 </head>
 <body>
-<main id="scroll" tabindex="0" aria-label="Gesprek">
-<div class="wrap">
-<div id="demo">Voorbeeldgesprek</div>
-<div id="turns" aria-live="polite" aria-relevant="additions"></div>
-<p id="empty" hidden>Wachten op de eerste woorden…</p>
-</div>
-</main>
-<footer><div class="wrap">
-<p id="screenNotice" role="status" hidden></p>
+<header><div class="wrap">
 <p id="storageError" role="alert" hidden>Opslaan lukt niet. Houd dit tabblad open en kopieer de tekst die je wilt bewaren.</p>
 <p id="error" role="alert" hidden></p>
 <div id="dock">
@@ -32,11 +24,17 @@
 </div>
 <button id="menuButton" aria-label="Menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button>
 </div>
-</div></footer>
+</div></header>
+<main id="scroll" tabindex="0" aria-label="Gesprek">
+<div class="wrap">
+<div id="demo">Voorbeeldgesprek</div>
+<div id="turns" aria-live="polite" aria-relevant="additions"></div>
+<p id="empty" hidden>Wachten op de eerste woorden…</p>
+</div>
+</main>
 <dialog id="menu" aria-labelledby="menuTitle">
 <div class="row"><h2 id="menuTitle">Meelezen</h2><button id="closeMenu" autofocus>Sluiten</button></div>
 <div class="meter"><span id="time">00:00</span><span id="cost">≈ $0,00000</span></div>
-<button id="fullscreen" hidden>Volledig scherm</button>
 <section class="library" hidden>
 <label for="conversations">Gesprekken</label>
 <select id="conversations" aria-label="Gesprekken op dit apparaat"></select>

@@ -33,8 +33,7 @@ dialog:not([open]){display:none!important}
 .oldSafari .wrap{width:94%;max-width:1080px}
 .oldSafari .tools button,.oldSafari .qrActions button,.oldSafari .actions>*{margin:3px}
 .oldSafari main{min-height:0;-webkit-overflow-scrolling:touch}
-.oldSafari header,.oldSafari footer,.oldSafari section{flex-shrink:0}
-.oldSafari footer{padding:10px 0}
+.oldSafari section{flex-shrink:0}
 .oldSafari button,.oldSafari select{-webkit-appearance:none}
 .oldSafari #keyBar,.oldSafari .bar,.oldSafari .library{margin:0 auto}
 .oldSafari .remember input{margin-right:8px}

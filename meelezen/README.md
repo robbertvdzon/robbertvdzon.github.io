@@ -26,4 +26,4 @@ De browsertests gebruiken gesimuleerde media, een testsleutel en een lokale imit
 
 Bekijk de site lokaal met `python3 -m http.server 8080 --bind 127.0.0.1 --directory ../docs` op http://127.0.0.1:8080/meelezen/. Commit bij wijzigingen de broncode en de bijbehorende build samen. Controleer de diff en publiceer nooit een API-sleutel.
 
-Op een iPad vraagt Meelezen bij Start, Verder gaan en Nieuw gesprek om volledig scherm als de browser dat ondersteunt. Via **Menu → Volledig scherm** kun je ook handmatig wisselen. Safari kan dit weigeren of zelf volledig scherm verlaten. De transcriptie werkt dan in een gewone tab. Volledig scherm is geen blokkade van de browserbediening.
+De bedieningsbalk met Start en Stop blijft boven het gesprek zichtbaar tijdens het meescrollen.

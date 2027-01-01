@@ -1,6 +1,6 @@
 :root{--bg:#0e1417;--mint:#83f0d7}
 #scroll{min-height:0}
-#scroll .wrap,footer .wrap{width:calc(100% - 64px);max-width:1120px}
+#scroll .wrap,header .wrap{width:calc(100% - 64px);max-width:1120px}
 #scroll .wrap{padding:28px 0}
 #demo{display:flex;align-items:center;font-size:15px;margin-bottom:26px}
 #demo:before{content:'';width:24px;height:2px;background:var(--soft);margin-right:10px}
@@ -10,7 +10,7 @@
 #turns b:before{content:'';width:10px;height:10px;border-radius:50%;background:currentColor;margin-right:10px;flex-shrink:0}
 #turns p{line-height:1.3;letter-spacing:-.012em;font-weight:500;margin-top:5px}
 #turns .c2{color:#ffd39e}
-body footer,.oldSafari footer{padding:10px 0;padding-bottom:calc(10px + env(safe-area-inset-bottom));background:#151d21}
+header{padding:10px 0;padding-top:calc(10px + env(safe-area-inset-top));flex-shrink:0;background:#151d21}
 #dock,.typeControls{display:flex;align-items:center}
 #dock{width:100%;white-space:nowrap}
 #dock button{height:48px;min-height:48px;min-width:46px;font-size:17px;border-radius:14px;gap:0}
@@ -29,7 +29,7 @@ body footer,.oldSafari footer{padding:10px 0;padding-bottom:calc(10px + env(safe
 #larger{order:2}
 #dock #menuButton{margin-left:12px}
 #dock button:active{opacity:.7}
-footer p{margin:0 0 10px;overflow-wrap:anywhere}
+header p{margin:0 0 10px;overflow-wrap:anywhere}
 #menu .row{margin:0}
 #menu .meter{margin:0 0 16px}
 #menu .library{display:block;padding:0 0 16px}
@@ -44,7 +44,7 @@ footer p{margin:0 0 10px;overflow-wrap:anywhere}
 #menu #clear:disabled{display:none}
 #menu select{-webkit-appearance:menulist}
 @media(max-width:680px){
-  #scroll .wrap,footer .wrap{width:calc(100% - 32px)}
+  #scroll .wrap,header .wrap{width:calc(100% - 32px)}
   #scroll .wrap{padding:20px 0}
   #turns article{margin-bottom:20px}
   #turns b{font-size:16px}
@@ -56,12 +56,8 @@ footer p{margin:0 0 10px;overflow-wrap:anywhere}
   #record{margin:0 6px;font-size:13px}
 }
 @media(max-width:360px){
-  #scroll .wrap,footer .wrap{width:calc(100% - 18px)}
+  #scroll .wrap,header .wrap{width:calc(100% - 18px)}
   #dock #start{font-size:15px;padding:0 9px}
   #dock button,#dock .typeControls button{min-width:42px;width:42px}
   #dock #start{width:auto}
 }
-
-html:-webkit-full-screen body{height:100%}
-html:fullscreen body{height:100%}
-#screenNotice{color:var(--soft)}
