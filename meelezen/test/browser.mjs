@@ -18,6 +18,18 @@ try{
   const legacy=process.argv.includes('--legacy')
   const page=await b.newPage({viewport:legacy?{width:768,height:960}:{width:375,height:720}})
   function oldSafari(){
+    Object.defineProperty(navigator,'userAgent',{value:'iPad OS 12_5_8'})
+    Element.prototype.requestFullscreen=undefined
+    Element.prototype.webkitRequestFullscreen=function(){
+      window.entered=true
+      document.dispatchEvent(new Event('webkitfullscreenchange'))
+    }
+    Object.defineProperty(document,'webkitFullscreenElement',{get:()=>window.entered?document.documentElement:null})
+    document.webkitExitFullscreen=()=>{
+      window.entered=false
+      document.dispatchEvent(new Event('webkitfullscreenchange'))
+    }
+    document.exitFullscreen=undefined
     HTMLDialogElement.prototype.showModal=undefined
     HTMLDialogElement.prototype.close=undefined
     window.webkitAudioContext=window.AudioContext
@@ -52,6 +64,11 @@ try{
   })
   await page.goto('http://127.0.0.1:'+server.address().port+'/meelezen/')
   await page.click('#menuButton')
+  await page.click('#fullscreen')
+  await page.click('#menuButton')
+  await page.waitForSelector('#fullscreen:text("Volledig scherm verlaten")')
+  await page.click('#fullscreen')
+  await page.click('#menuButton')
   await page.click('#edit')
   await page.fill('#first','Sam')
   await page.fill('#second','Kim')
@@ -68,6 +85,7 @@ try{
   await page.click('#start')
   await page.waitForSelector('#turns p:text("Voorbeeldzin")')
   assert.equal(await page.isVisible('#new'),false)
+  if(legacy)assert.equal(await page.evaluate(()=>window.entered),true)
   assert.ok(await page.evaluate(()=>document.getElementById('scroll').clientHeight/innerHeight>.88))
   const fontSize=()=>page.locator('#turns p').first().evaluate(el=>parseFloat(getComputedStyle(el).fontSize))
   const initialSize=await fontSize()

@@ -6,6 +6,7 @@
 </div>
 </main>
 <footer><div class="wrap">
+<p id="screenNotice" role="status" hidden></p>
 <p id="storageError" role="alert" hidden>Opslaan lukt niet. Houd dit tabblad open en kopieer de tekst die je wilt bewaren.</p>
 <p id="error" role="alert" hidden></p>
 <div id="dock">
@@ -21,6 +22,7 @@
 <dialog id="menu" aria-labelledby="menuTitle">
 <div class="row"><h2 id="menuTitle">Meelezen</h2><button id="closeMenu" autofocus>Sluiten</button></div>
 <div class="meter"><span id="time">00:00</span><span id="cost">≈ $0,00000</span></div>
+<button id="fullscreen" hidden>Volledig scherm</button>
 <section class="library" hidden>
 <label for="conversations">Gesprekken</label>
 <select id="conversations" aria-label="Gesprekken op dit apparaat"></select>

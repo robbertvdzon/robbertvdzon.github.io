@@ -1,3 +1,4 @@
+import {expandOnStart} from './fullscreen.js'
 import {pcm16,addContext,Transcript,clean,vocabulary,meter} from './core.js'
 const $=id=>document.getElementById(id)
 import {normalizeName,demo,defaultTerms,speakerNames,check,connect,stopFrame,canStart,init,closeMessage,storagePrefix} from './connection.js'
@@ -255,6 +256,7 @@ function transmit(s,pcm){
 }
 async function start(fresh=false){
   if(!canStart())return
+  expandOnStart()
   const s=active={samples:0,transcript:new Transcript(),previous:selected}
   controls()
   error('')
