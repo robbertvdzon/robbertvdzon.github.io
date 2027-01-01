@@ -37,6 +37,7 @@ try{
       readyState=1
       bufferedAmount=0
       constructor(url,protocols){
+        window.partial=text=>this.onmessage({data:JSON.stringify({tokens:[{speaker:'b',text,is_final:false}]})})
         window.sent={url,protocols}
         setTimeout(()=>this.onopen(),0)
       }
@@ -79,6 +80,30 @@ try{
   assert.equal(await page.isVisible('#new'),false)
   await checkToolbar()
   assert.ok(await page.evaluate(()=>document.getElementById('scroll').clientHeight/innerHeight>.88))
+  assert.equal(await page.isVisible('#follow'),false)
+  const pane=page.locator('#scroll')
+  const bottom=()=>pane.evaluate(el=>el.scrollHeight-el.scrollTop-el.clientHeight<=2)
+  await page.evaluate(()=>window.partial('Lange zin. '.repeat(120)))
+  assert.ok(await bottom())
+  const before=await pane.evaluate(el=>{
+    el.scrollTop-=240
+    const top=el.scrollTop
+    window.partial('Meer tekst. '.repeat(170))
+    return top
+  })
+  await page.waitForSelector('#follow')
+  assert.equal(await pane.evaluate(el=>el.scrollTop),before)
+  assert.ok(await page.evaluate(()=>document.querySelector('#dock').scrollWidth<=document.querySelector('#dock').clientWidth))
+  await page.click('#follow')
+  assert.ok(await bottom())
+  assert.equal(await page.isVisible('#follow'),false)
+  await pane.evaluate(el=>el.scrollTop=0)
+  await page.waitForSelector('#follow')
+  await pane.evaluate(el=>el.scrollTop=el.scrollHeight)
+  await page.waitForSelector('#follow',{state:'hidden'})
+  await page.evaluate(()=>window.partial('Nieuwe woorden. '.repeat(220)))
+  assert.ok(await bottom())
+  await page.evaluate(()=>window.partial(''))
   const fontSize=()=>page.locator('#turns p').first().evaluate(el=>parseFloat(getComputedStyle(el).fontSize))
   const initialSize=await fontSize()
   await page.click('#menuButton')

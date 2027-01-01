@@ -54,6 +54,7 @@ for(const id of ['history','expenses','day','month']){
   }
 }
 function select(item){
+  following=true
   selected=item
   example=!item
   current=[]
@@ -85,9 +86,28 @@ function resize(delta){
   localStorage[pref('typeSize')]=size
   follow()
 }
-function follow(){
-  if($('follow').checked)$('scroll').scrollTop=example?0:$('scroll').scrollHeight
+const pane=$('scroll')
+const resume=$('follow')
+let following=true
+function atBottom(){
+  return pane.scrollHeight-pane.clientHeight-pane.scrollTop<=2
 }
+function syncPosition(){
+  if(!active?.ready)return
+  following=atBottom()
+  resume.hidden=following
+}
+function follow(){
+  if(following)pane.scrollTop=example?0:pane.scrollHeight
+  else if(atBottom())syncPosition()
+}
+pane.addEventListener('scroll',syncPosition,{passive:true})
+resume.onclick=()=>{
+  following=true
+  resume.hidden=true
+  follow()
+}
+addEventListener('resize',()=>{if(active?.ready)follow()})
 function draw(){
   const order=$('order').value
   const names=order==='none'?[]:order==='swap'?[...speakerNames].reverse():speakerNames
@@ -122,7 +142,6 @@ $('order').onchange=()=>{
 }
 $('smaller').onclick=()=>resize(-2)
 $('larger').onclick=()=>resize(2)
-$('follow').onchange=follow
 $('clear').onclick=()=>{
   if(active||!selected||!confirm('Dit gesprek definitief uit deze browser verwijderen?'))return
   localStorage.removeItem(prefix+selected.id)
@@ -224,6 +243,7 @@ function release(s){
 function finish(s,msg=''){
   if(active!==s)return
   active=null
+  resume.hidden=true
   clearTimeout(s.timer)
   clearTimeout(s.connectTimer)
   clearTimeout(s.audioTimer)
@@ -321,6 +341,7 @@ async function start(fresh=false){
       if(packet.error_code)return finish(s,'Soniox ('+packet.error_code+'). '+
         (packet.reason||'De transcriptie is onderbroken.')+(packet.reference?' Referentie '+packet.reference:''))
       if(packet.ready){
+        following=true
         s.ready=true
         s.started=Date.now()
         if(fresh||!selected){
@@ -343,6 +364,8 @@ async function start(fresh=false){
         }
       }
       if(packet.tokens){
+        // A transcript update can arrive before Safari dispatches the scroll event.
+        syncPosition()
         current=s.transcript.update(packet.tokens)
         if(!s.saveTimer)s.saveTimer=setTimeout(()=>{
           s.saveTimer=null

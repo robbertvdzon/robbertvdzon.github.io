@@ -4,7 +4,7 @@ body,h1,h2,p{margin:0}
 body{height:100vh;height:100dvh;display:flex;flex-direction:column}
 .wrap{width:min(100% - 72px,1080px);margin:auto}
 header,.bar{border-bottom:1px solid var(--line)}
-.tools,.actions,.bar,.meter,h1,button,.follow,.row{display:flex;align-items:center;gap:12px}
+.tools,.actions,.bar,.meter,h1,button,.row{display:flex;align-items:center;gap:12px}
 .bar,.row{justify-content:space-between}
 h1{font-size:23px;letter-spacing:-.7px}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -40,7 +40,6 @@ article p{font-size:var(--size);font-weight:520;line-height:1.32;letter-spacing:
 #start.active:before{content:'';background:currentColor;width:14px;height:14px;border-radius:3px}
 .status{font-size:15px}
 meter{display:block;width:100px;accent-color:var(--mint)}
-.follow{margin-left:auto;cursor:pointer;gap:6px}
 input{width:20px;height:20px;accent-color:var(--mint)}
 small{display:block;margin-top:12px;color:var(--soft)}
 #error{color:#ffb6b6;margin-top:10px}
@@ -67,7 +66,7 @@ article{padding-left:13px;margin-bottom:22px;border-width:4px}
 article b{font-size:13px}
 .actions{gap:10px;flex-wrap:wrap}
 #start{font-size:16px;padding:0 16px;min-height:48px;gap:7px}
-.status,.follow{font-size:13px}
+.status{font-size:13px}
 small{font-size:12px}
 dialog{padding:18px}
 }
@@ -184,13 +183,11 @@ header p{margin:0 0 10px;overflow-wrap:anywhere}
 dialog h2{font-size:23px}
 dialog h3{margin:20px 0 8px;color:var(--soft);font-size:15px;font-weight:600}
 .block,#conversations details{background:#182226;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.block>button,.setting,#conversations button,#conversations summary,#menu .follow{display:flex;align-items:center;text-align:left;justify-content:space-between;width:100%;margin:0;padding:13px 16px;min-height:56px;font-size:17px;border:none;border-radius:0;background:transparent}
+.block>button,.setting,#conversations button,#conversations summary{display:flex;align-items:center;text-align:left;justify-content:space-between;width:100%;margin:0;padding:13px 16px;min-height:56px;font-size:17px;border:none;border-radius:0;background:transparent}
 .block>*+*,#conversations button+button,#conversations details button{border-top:1px solid var(--line)}
 .block>button span{font-size:15px;color:var(--soft);margin-left:8px;font-weight:450;text-align:right}
 .block>button:after{content:'›';font-size:23px;color:var(--mint);margin-left:12px}
 .block>button span{margin-left:auto;padding-left:8px}
-#menu .follow{font-size:16px;justify-content:flex-start;font-weight:450}
-#menu .follow input{margin:0 10px 0 0}
 .setting strong{margin-right:auto}
 #fontSize{margin:0 10px;font-variant-numeric:tabular-nums}
 #larger{font-size:20px}
@@ -233,7 +230,7 @@ dialog h3{margin:20px 0 8px;color:var(--soft);font-size:15px;font-weight:600}
   #dock #menuButton,#dock #new{margin-left:5px;padding:0 7px}
   #dock #quick{padding:0 9px}
   #record{margin:0 6px;font-size:13px}
-  .block>button,.setting,#conversations button,#conversations summary,#menu .follow{padding:11px;font-size:16px}
+  .block>button,.setting,#conversations button,#conversations summary{padding:11px;font-size:16px}
 }
 @media(max-width:380px){
   #dock button,#dock #start{font-size:15px}
@@ -243,4 +240,19 @@ dialog h3{margin:20px 0 8px;color:var(--soft);font-size:15px;font-weight:600}
   dialog{padding:14px}
   #menu .setting button{padding:0 9px}
   #conversations b{font-size:13px}
+}
+
+#dock #follow{background:var(--mint);color:#09221b;border:none}
+#follow svg{margin-right:6px}
+@media(max-width:550px){
+  #dock #follow{padding:0 10px}
+  #follow svg{margin:0}
+  #follow span{display:none}
+}
+@media(max-width:390px){
+  #dock #follow{padding:0;min-width:44px}
+  #record{width:53px;font-size:12px;margin:0 4px;white-space:normal;overflow-wrap:break-word}
+  #record meter{width:100%}
+  #dock #start.active{padding:0 8px}
+  #dock #quick{padding:0 6px}
 }

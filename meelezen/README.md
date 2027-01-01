@@ -10,6 +10,8 @@
 - **Kosten** toont een schatting voor de gesprekken in deze browser bij $ 0,12 per uur. De werkelijke [Soniox-kosten](https://soniox.com/pricing) hangen af van het tokengebruik. Wissen verwijdert ook de bijbehorende schatting. Voor oudere gesprekken zonder afzonderlijke opnametijden wordt de starttijd gebruikt. Nieuwe opnames worden verdeeld over de lokale kalenderdagen en maanden.
 - **Context** voegt een woord of zin toe voor de volgende start. Tik op een verkeerd verstaan woord om de weergave direct te corrigeren. Onder **Instellingen → Context en sprekers** kun je de lijst aanpassen.
 
+Tijdens het opnemen pauzeert het meescrollen zodra je omhoog scrolt. Tik bovenaan op **↓ Volgen** (op een telefoon alleen de pijl) of scrol naar beneden tot de laatste regel om weer mee te scrollen.
+
 ## Ontwikkeling
 
 De broncode staat in `meelezen/src`. GitHub Pages publiceert de statische bestanden in `docs/meelezen` vanaf de branch `main`. Er is geen eigen backend. Node.js 22+ en npm zijn alleen nodig voor de build en tests.

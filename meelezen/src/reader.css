@@ -33,13 +33,11 @@ header p{margin:0 0 10px;overflow-wrap:anywhere}
 dialog h2{font-size:23px}
 dialog h3{margin:20px 0 8px;color:var(--soft);font-size:15px;font-weight:600}
 .block,#conversations details{background:#182226;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.block>button,.setting,#conversations button,#conversations summary,#menu .follow{display:flex;align-items:center;text-align:left;justify-content:space-between;width:100%;margin:0;padding:13px 16px;min-height:56px;font-size:17px;border:none;border-radius:0;background:transparent}
+.block>button,.setting,#conversations button,#conversations summary{display:flex;align-items:center;text-align:left;justify-content:space-between;width:100%;margin:0;padding:13px 16px;min-height:56px;font-size:17px;border:none;border-radius:0;background:transparent}
 .block>*+*,#conversations button+button,#conversations details button{border-top:1px solid var(--line)}
 .block>button span{font-size:15px;color:var(--soft);margin-left:8px;font-weight:450;text-align:right}
 .block>button:after{content:'›';font-size:23px;color:var(--mint);margin-left:12px}
 .block>button span{margin-left:auto;padding-left:8px}
-#menu .follow{font-size:16px;justify-content:flex-start;font-weight:450}
-#menu .follow input{margin:0 10px 0 0}
 .setting strong{margin-right:auto}
 #fontSize{margin:0 10px;font-variant-numeric:tabular-nums}
 #larger{font-size:20px}
@@ -82,7 +80,7 @@ dialog h3{margin:20px 0 8px;color:var(--soft);font-size:15px;font-weight:600}
   #dock #menuButton,#dock #new{margin-left:5px;padding:0 7px}
   #dock #quick{padding:0 9px}
   #record{margin:0 6px;font-size:13px}
-  .block>button,.setting,#conversations button,#conversations summary,#menu .follow{padding:11px;font-size:16px}
+  .block>button,.setting,#conversations button,#conversations summary{padding:11px;font-size:16px}
 }
 @media(max-width:380px){
   #dock button,#dock #start{font-size:15px}
@@ -92,4 +90,19 @@ dialog h3{margin:20px 0 8px;color:var(--soft);font-size:15px;font-weight:600}
   dialog{padding:14px}
   #menu .setting button{padding:0 9px}
   #conversations b{font-size:13px}
+}
+
+#dock #follow{background:var(--mint);color:#09221b;border:none}
+#follow svg{margin-right:6px}
+@media(max-width:550px){
+  #dock #follow{padding:0 10px}
+  #follow svg{margin:0}
+  #follow span{display:none}
+}
+@media(max-width:390px){
+  #dock #follow{padding:0;min-width:44px}
+  #record{width:53px;font-size:12px;margin:0 4px;white-space:normal;overflow-wrap:break-word}
+  #record meter{width:100%}
+  #dock #start.active{padding:0 8px}
+  #dock #quick{padding:0 6px}
 }

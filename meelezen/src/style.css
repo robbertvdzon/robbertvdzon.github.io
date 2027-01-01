@@ -4,7 +4,7 @@ body,h1,h2,p{margin:0}
 body{height:100vh;height:100dvh;display:flex;flex-direction:column}
 .wrap{width:min(100% - 72px,1080px);margin:auto}
 header,.bar{border-bottom:1px solid var(--line)}
-.tools,.actions,.bar,.meter,h1,button,.follow,.row{display:flex;align-items:center;gap:12px}
+.tools,.actions,.bar,.meter,h1,button,.row{display:flex;align-items:center;gap:12px}
 .bar,.row{justify-content:space-between}
 h1{font-size:23px;letter-spacing:-.7px}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -40,7 +40,6 @@ article p{font-size:var(--size);font-weight:520;line-height:1.32;letter-spacing:
 #start.active:before{content:'';background:currentColor;width:14px;height:14px;border-radius:3px}
 .status{font-size:15px}
 meter{display:block;width:100px;accent-color:var(--mint)}
-.follow{margin-left:auto;cursor:pointer;gap:6px}
 input{width:20px;height:20px;accent-color:var(--mint)}
 small{display:block;margin-top:12px;color:var(--soft)}
 #error{color:#ffb6b6;margin-top:10px}
@@ -67,7 +66,7 @@ article{padding-left:13px;margin-bottom:22px;border-width:4px}
 article b{font-size:13px}
 .actions{gap:10px;flex-wrap:wrap}
 #start{font-size:16px;padding:0 16px;min-height:48px;gap:7px}
-.status,.follow{font-size:13px}
+.status{font-size:13px}
 small{font-size:12px}
 dialog{padding:18px}
 }

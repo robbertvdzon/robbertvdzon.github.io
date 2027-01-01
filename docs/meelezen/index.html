@@ -8,8 +8,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101619">
 <title>Meelezen • Live ondertiteling</title>
-<link rel="stylesheet" href="./style.css?v=b12a41e40fce">
-<script defer src="./meelezen.js?v=b12a41e40fce"></script>
+<link rel="stylesheet" href="./style.css?v=3967f5c16b69">
+<script defer src="./meelezen.js?v=3967f5c16b69"></script>
 </head>
 <body>
 <header><div class="wrap">
@@ -19,6 +19,7 @@
 <button id="start" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3"/></svg><span>Start</span></button>
 <button id="new" aria-label="Opnieuw, begin een nieuw gesprek">Opnieuw</button>
 <div id="record"><span id="status" role="status">Microfoon uit</span><meter id="level" min="0" max="1" value="0" hidden></meter></div>
+<button id="follow" hidden aria-label="Naar beneden en automatisch meescrollen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7"/></svg><span>Volgen</span></button>
 <button id="quick">Context</button>
 <button id="menuButton" aria-label="Instellingen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4l.6 2.5 2 .9 2.2-1.3 2.8 3-1.4 2.1.8 2 2 .6v2.7l-2.6.6-1 1.8 1.1 2.2-3 2.5-2.1-1.4-1.9.6-.6 2H10l-.6-2.5-2-.9-2.1 1.2-2.7-3 1.3-2.1-.7-2L1 13V10l2.5-.6.9-2-1.1-2L6.2 3l2.1 1.2L10 3.6Z"/><circle cx="12" cy="12" r="3.6"/></svg></button>
 </div>
@@ -40,7 +41,6 @@
 <h3>Lezen</h3>
 <div class="block">
 <div class="setting"><strong>Lettergrootte</strong><button id="smaller" aria-label="Kleinere tekst">A−</button><output id="fontSize"></output><button id="larger" aria-label="Grotere tekst">A+</button></div>
-<label class="follow"><input id="follow" type="checkbox" checked> Automatisch meescrollen</label>
 </div>
 <h3>Herkenning</h3>
 <div class="block">
