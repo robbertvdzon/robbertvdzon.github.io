@@ -174,5 +174,24 @@ try{
   await page.click('#keyForm .primary')
   await page.reload()
   await page.waitForSelector('#keyState:text("Nog geen sleutel")',{state:'attached'})
+  if(legacy){
+    await page.evaluate(()=>{
+      // Simulate Safari showing browser bars while CSS viewport units stay large.
+      Object.defineProperty(window,'innerHeight',{value:innerHeight-60,configurable:true})
+      dispatchEvent(new Event('resize'))
+      const turns=document.querySelector('#turns')
+      turns.textContent='Een lange zin om te scrollen. '.repeat(400)
+      const scroll=document.querySelector('#scroll')
+      scroll.scrollTop=scroll.scrollHeight
+      window.scrollTo(0,100)
+    })
+    await checkToolbar()
+    assert.ok(await page.evaluate(()=>{
+      const scroll=document.querySelector('#scroll')
+      return scroll.scrollTop>0 && window.scrollY===0 &&
+        document.querySelector('header').getBoundingClientRect().top===0 &&
+        scroll.getBoundingClientRect().bottom===innerHeight
+    }))
+  }
   console.log('Pages OK')
 }finally{await b.close();server.close()}

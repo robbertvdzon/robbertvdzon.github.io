@@ -1,4 +1,6 @@
 :root{--bg:#0e1417;--mint:#83f0d7}
+html,body{overflow:hidden}
+body.oldSafari{position:fixed;top:0;left:0;right:0}
 #scroll{min-height:0}
 #scroll .wrap,header .wrap{width:calc(100% - 64px);max-width:1120px}
 #scroll .wrap{padding:28px 0}
